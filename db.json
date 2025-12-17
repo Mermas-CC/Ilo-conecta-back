@@ -1,0 +1,227 @@
+{
+  "restaurants": [
+    {
+      "id": 1,
+      "name": "La Trattoria Italiana",
+      "cuisine": "Italiana",
+      "description": "Auténtica cocina italiana con pasta fresca y pizzas artesanales",
+      "address": "Calle Principal 123, Centro",
+      "phone": "+52 55 1234 5678",
+      "image": "https://images.unsplash.com/photo-1514933651103-005eec06c04b?w=600",
+      "rating": 4.5,
+      "openingHours": "11:00 AM - 10:00 PM",
+      "priceRange": "$$"
+    },
+    {
+      "id": 2,
+      "name": "Sushi Zen",
+      "cuisine": "Japonesa",
+      "description": "Sushi fresco y rolls especiales preparados por chef japonés",
+      "address": "Av. Reforma 456, Polanco",
+      "phone": "+52 55 2345 6789",
+      "image": "https://images.unsplash.com/photo-1579584425555-c3ce17fd4351?w=600",
+      "rating": 4.8,
+      "openingHours": "12:00 PM - 11:00 PM",
+      "priceRange": "$$$"
+    },
+    {
+      "id": 3,
+      "name": "El Asador Argentino",
+      "cuisine": "Argentina",
+      "description": "Carnes premium a la parrilla y vinos argentinos seleccionados",
+      "address": "Boulevard Roma 789, Condesa",
+      "phone": "+52 55 3456 7890",
+      "image": "https://images.unsplash.com/photo-1544025162-d76694265947?w=600",
+      "rating": 4.6,
+      "openingHours": "1:00 PM - 11:00 PM",
+      "priceRange": "$$$"
+    },
+    {
+      "id": 4,
+      "name": "Café Bohemio",
+      "cuisine": "Café & Brunch",
+      "description": "Brunch todo el día, café de especialidad y postres caseros",
+      "address": "Calle Insurgentes 321, Roma Norte",
+      "phone": "+52 55 4567 8901",
+      "image": "https://images.unsplash.com/photo-1559339352-11d035aa65de?w=600",
+      "rating": 4.3,
+      "openingHours": "8:00 AM - 6:00 PM",
+      "priceRange": "$$"
+    }
+  ],
+  "tables": [
+    {
+      "id": 1,
+      "restaurantId": 1,
+      "tableNumber": "T1",
+      "capacity": 2,
+      "location": "Ventana",
+      "x": 10,
+      "y": 10
+    },
+    {
+      "id": 2,
+      "restaurantId": 1,
+      "tableNumber": "T2",
+      "capacity": 4,
+      "location": "Interior",
+      "x": 60,
+      "y": 10
+    },
+    {
+      "id": 3,
+      "restaurantId": 1,
+      "tableNumber": "T3",
+      "capacity": 6,
+      "location": "Terraza",
+      "x": 35,
+      "y": 60
+    },
+    {
+      "id": 4,
+      "restaurantId": 2,
+      "tableNumber": "S1",
+      "capacity": 2,
+      "location": "Barra",
+      "x": 10,
+      "y": 10
+    },
+    {
+      "id": 5,
+      "restaurantId": 2,
+      "tableNumber": "S2",
+      "capacity": 4,
+      "location": "Privado",
+      "x": 60,
+      "y": 10
+    },
+    {
+      "id": 6,
+      "restaurantId": 2,
+      "tableNumber": "S3",
+      "capacity": 6,
+      "location": "Salón Principal",
+      "x": 35,
+      "y": 60
+    },
+    {
+      "id": 7,
+      "restaurantId": 3,
+      "tableNumber": "A1",
+      "capacity": 4,
+      "location": "Terraza",
+      "x": 10,
+      "y": 10
+    },
+    {
+      "id": 8,
+      "restaurantId": 3,
+      "tableNumber": "A2",
+      "capacity": 2,
+      "location": "Interior",
+      "x": 60,
+      "y": 10
+    },
+    {
+      "id": 9,
+      "restaurantId": 3,
+      "tableNumber": "A3",
+      "capacity": 8,
+      "location": "Salón VIP",
+      "x": 35,
+      "y": 60
+    },
+    {
+      "id": 10,
+      "restaurantId": 4,
+      "tableNumber": "C1",
+      "capacity": 2,
+      "location": "Ventana",
+      "x": 10,
+      "y": 10
+    },
+    {
+      "id": 11,
+      "restaurantId": 4,
+      "tableNumber": "C2",
+      "capacity": 4,
+      "location": "Patio",
+      "x": 60,
+      "y": 10
+    },
+    {
+      "id": 12,
+      "restaurantId": 4,
+      "tableNumber": "C3",
+      "capacity": 6,
+      "location": "Interior",
+      "x": 35,
+      "y": 60
+    }
+  ],
+  "reservations": [
+    {
+      "id": 1,
+      "userId": 1,
+      "restaurantId": 1,
+      "restaurantName": "La Trattoria Italiana",
+      "tableId": 1,
+      "tableNumber": "T1",
+      "date": "2025-12-23",
+      "time": "12:12",
+      "guests": 2,
+      "customerName": "elmer",
+      "customerEmail": "mermas@mermas.com",
+      "customerPhone": "",
+      "country": "peu",
+      "specialRequests": "",
+      "createdAt": "2025-12-16T20:54:01.383Z",
+      "status": "confirmed"
+    },
+    {
+      "id": 2,
+      "userId": 1,
+      "restaurantId": 1,
+      "restaurantName": "La Trattoria Italiana",
+      "tableId": 1,
+      "tableNumber": "T1",
+      "date": "2025-12-23",
+      "time": "12:11",
+      "guests": 2,
+      "customerName": "elmer",
+      "customerEmail": "mermas@mermas.com",
+      "customerPhone": "",
+      "country": "",
+      "specialRequests": "",
+      "createdAt": "2025-12-16T20:54:22.579Z",
+      "status": "confirmed"
+    },
+    {
+      "id": 3,
+      "userId": 1,
+      "restaurantId": 1,
+      "restaurantName": "La Trattoria Italiana",
+      "tableId": 3,
+      "tableNumber": "T3",
+      "date": "2025-12-23",
+      "time": "12:12",
+      "guests": 2,
+      "customerName": "elmer",
+      "customerEmail": "mermas@mermas.com",
+      "customerPhone": "",
+      "country": "",
+      "specialRequests": "",
+      "createdAt": "2025-12-17T07:14:52.942Z",
+      "status": "confirmed"
+    }
+  ],
+  "users": [
+    {
+      "id": 1,
+      "name": "elmer",
+      "email": "mermas@mermas.com",
+      "password": "$2b$10$TyzS34ATBOUduQMSZZ.N5urdDHPLj6DCrKB..X10gvA2SljTW0Bbq",
+      "createdAt": "2025-12-16T19:58:40.955Z"
+    }
+  ]
+}

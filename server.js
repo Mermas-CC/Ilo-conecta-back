@@ -1,0 +1,407 @@
+const express = require('express');
+const cors = require('cors');
+const bodyParser = require('body-parser');
+const bcrypt = require('bcryptjs');
+const jwt = require('jsonwebtoken');
+const supabase = require('./supabaseClient');
+
+const app = express();
+const PORT = 3001;
+const SALT_ROUNDS = 10;
+const SECRET_KEY = 'your_super_secret_key'; // Deberías cambiar esto en producción
+
+// Middleware
+app.use(cors());
+app.use(bodyParser.json());
+
+// POST /api/auth/register - Register a new user
+app.post('/api/auth/register', async (req, res) => {
+  try {
+    const { name, email, password } = req.body;
+
+    if (!name || !email || !password) {
+      return res.status(400).json({ error: 'Nombre, email y contraseña son requeridos' });
+    }
+
+    // Check if user exists
+    const { data: existingUser } = await supabase
+      .from('users')
+      .select('email')
+      .eq('email', email)
+      .single();
+
+    if (existingUser) {
+      return res.status(409).json({ error: 'El email ya está registrado' });
+    }
+
+    const hashedPassword = await bcrypt.hash(password, SALT_ROUNDS);
+
+    const { error } = await supabase
+      .from('users')
+      .insert([{ name, email, password: hashedPassword }]);
+
+    if (error) throw error;
+
+    res.status(201).json({ message: 'Usuario registrado exitosamente' });
+  } catch (error) {
+    console.error('Error en el registro:', error);
+    res.status(500).json({ error: 'Error al registrar usuario' });
+  }
+});
+
+// POST /api/auth/login - Login a user
+app.post('/api/auth/login', async (req, res) => {
+  try {
+    const { email, password } = req.body;
+
+    if (!email || !password) {
+      return res.status(400).json({ error: 'Email y contraseña son requeridos' });
+    }
+
+    const { data: user, error } = await supabase
+      .from('users')
+      .select('*')
+      .eq('email', email)
+      .single();
+
+    if (error || !user) {
+      return res.status(401).json({ error: 'Credenciales inválidas' });
+    }
+
+    const isPasswordValid = await bcrypt.compare(password, user.password);
+
+    if (!isPasswordValid) {
+      return res.status(401).json({ error: 'Credenciales inválidas' });
+    }
+
+    const token = jwt.sign(
+      { id: user.id, email: user.email, name: user.name },
+      SECRET_KEY,
+      { expiresIn: '1h' }
+    );
+
+    res.json({
+      message: 'Login exitoso',
+      token,
+      user: { id: user.id, email: user.email, name: user.name },
+    });
+  } catch (error) {
+    console.error('Error en el login:', error);
+    res.status(500).json({ error: 'Error al iniciar sesión' });
+  }
+});
+
+// Middleware to verify JWT
+function authenticateToken(req, res, next) {
+  const authHeader = req.headers['authorization'];
+  const token = authHeader && authHeader.split(' ')[1];
+
+  if (token == null) {
+    return res.status(401).json({ error: 'Token no proporcionado' });
+  }
+
+  jwt.verify(token, SECRET_KEY, (err, user) => {
+    if (err) {
+      return res.status(403).json({ error: 'Token inválido' });
+    }
+    req.user = user;
+    next();
+  });
+}
+
+// GET /api/restaurants - Get all restaurants
+app.get('/api/restaurants', async (req, res) => {
+  try {
+    const { data: restaurants, error } = await supabase
+      .from('restaurants')
+      .select('*');
+
+    if (error) throw error;
+    res.json(restaurants);
+  } catch (error) {
+    res.status(500).json({ error: 'Error al obtener restaurantes' });
+  }
+});
+
+// GET /api/restaurants/:id - Get restaurant by ID
+app.get('/api/restaurants/:id', async (req, res) => {
+  try {
+    const { data: restaurant, error } = await supabase
+      .from('restaurants')
+      .select(`
+        *,
+        tables (*)
+      `)
+      .eq('id', req.params.id)
+      .single();
+
+    if (error || !restaurant) {
+      return res.status(404).json({ error: 'Restaurante no encontrado' });
+    }
+
+    res.json(restaurant);
+  } catch (error) {
+    res.status(500).json({ error: 'Error al obtener restaurante' });
+  }
+});
+
+// GET /api/search/availability - Search available tables across all restaurants
+app.get('/api/search/availability', async (req, res) => {
+  try {
+    const { date, time, guests } = req.query;
+
+    if (!date || !time || !guests) {
+      return res.status(400).json({ error: 'Faltan parámetros: date, time, guests' });
+    }
+
+    // 1. Get all restaurants
+    const { data: restaurants, error: rError } = await supabase
+      .from('restaurants')
+      .select('*');
+
+    if (rError) throw rError;
+
+    // 2. Get all tables with enough capacity
+    const { data: tables, error: tError } = await supabase
+      .from('tables')
+      .select('*')
+      .gte('capacity', parseInt(guests));
+
+    if (tError) throw tError;
+
+    // 3. Get all reservations for this date/time
+    const { data: reservations, error: resError } = await supabase
+      .from('reservations')
+      .select('table_id')
+      .eq('date', date)
+      .eq('time', time);
+
+    if (resError) throw resError;
+
+    const reservedTableIds = new Set(reservations.map(r => r.table_id));
+
+    // 4. Match restaurants with available tables
+    const results = restaurants.map(restaurant => {
+      const restaurantTables = tables.filter(t => t.restaurant_id === restaurant.id);
+      const availableTables = restaurantTables.filter(t => !reservedTableIds.has(t.id));
+
+      if (availableTables.length > 0) {
+        return {
+          ...restaurant,
+          availableTable: availableTables[0], // The first available table
+          totalAvailable: availableTables.length
+        };
+      }
+      return null;
+    }).filter(r => r !== null);
+
+    res.json(results);
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({ error: 'Error al buscar disponibilidad' });
+  }
+});
+
+// GET /api/restaurants/:id/availability - Get available tables
+app.get('/api/restaurants/:id/availability', async (req, res) => {
+  try {
+    const { date, time, guests } = req.query;
+    const restaurantId = parseInt(req.params.id);
+
+    if (!date || !time || !guests) {
+      return res.status(400).json({ error: 'Faltan parámetros: date, time, guests' });
+    }
+
+    // Get restaurant
+    const { data: restaurant } = await supabase
+      .from('restaurants')
+      .select('name')
+      .eq('id', restaurantId)
+      .single();
+
+    if (!restaurant) {
+      return res.status(404).json({ error: 'Restaurante no encontrado' });
+    }
+
+    // Get all tables for this restaurant with enough capacity
+    const { data: suitableTables } = await supabase
+      .from('tables')
+      .select('*')
+      .eq('restaurant_id', restaurantId)
+      .gte('capacity', parseInt(guests));
+
+    // Get reserved table IDs for this date/time
+    const { data: reservations } = await supabase
+      .from('reservations')
+      .select('table_id')
+      .eq('restaurant_id', restaurantId)
+      .eq('date', date)
+      .eq('time', time);
+
+    const reservedTableIds = reservations.map(r => r.table_id);
+
+    // Filter available tables
+    const availableTables = suitableTables.filter(t => !reservedTableIds.includes(t.id));
+
+    res.json({
+      restaurant: restaurant.name,
+      date,
+      time,
+      guests: parseInt(guests),
+      availableTables
+    });
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({ error: 'Error al verificar disponibilidad' });
+  }
+});
+
+// POST /api/reservations - Create a new reservation
+app.post('/api/reservations', authenticateToken, async (req, res) => {
+  try {
+    const { restaurantId, tableId, date, time, guests, customerPhone, country, specialRequests } = req.body;
+    const { id: userId, name: customerName, email: customerEmail } = req.user;
+
+    if (!restaurantId || !tableId || !date || !time || !guests) {
+      return res.status(400).json({ error: 'Todos los campos son requeridos' });
+    }
+
+    // Check if table is already reserved (Double check)
+    const { data: existing } = await supabase
+      .from('reservations')
+      .select('id')
+      .eq('restaurant_id', restaurantId)
+      .eq('table_id', tableId)
+      .eq('date', date)
+      .eq('time', time)
+      .single();
+
+    if (existing) {
+      return res.status(409).json({ error: 'Esta mesa ya está reservada' });
+    }
+
+    // Get restaurant name for the record
+    const { data: restaurant } = await supabase
+      .from('restaurants')
+      .select('name')
+      .eq('id', restaurantId)
+      .single();
+
+    // Get table number
+    const { data: table } = await supabase
+      .from('tables')
+      .select('table_number')
+      .eq('id', tableId)
+      .single();
+
+    const { data: newReservation, error } = await supabase
+      .from('reservations')
+      .insert([{
+        user_id: userId,
+        restaurant_id: restaurantId,
+        table_id: tableId,
+        date,
+        time,
+        guests,
+        customer_name: customerName,
+        customer_email: customerEmail,
+        customer_phone: customerPhone,
+        country,
+        special_requests: specialRequests,
+        status: 'confirmed'
+      }])
+      .select()
+      .single();
+
+    if (error) throw error;
+
+    // Add extra fields for response consistency if needed
+    newReservation.restaurantName = restaurant.name;
+    newReservation.tableNumber = table.table_number;
+
+    res.status(201).json({
+      message: 'Reservación creada exitosamente',
+      reservation: newReservation
+    });
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({ error: 'Error al crear reservación' });
+  }
+});
+
+// GET /api/reservations - Get user reservations
+app.get('/api/reservations', authenticateToken, async (req, res) => {
+  try {
+    const { id: userId } = req.user;
+
+    // We need to join with restaurants and tables to get names/numbers
+    // Supabase returns nested objects for joins
+    const { data: reservations, error } = await supabase
+      .from('reservations')
+      .select(`
+        *,
+        restaurants (name, image),
+        tables (table_number)
+      `)
+      .eq('user_id', userId)
+      .order('date', { ascending: false })
+      .order('time', { ascending: false });
+
+    if (error) throw error;
+
+    // Flatten the response to match frontend expectation
+    const formattedReservations = reservations.map(r => ({
+      ...r,
+      restaurantName: r.restaurants?.name,
+      restaurantImage: r.restaurants?.image,
+      tableNumber: r.tables?.table_number,
+      customerName: r.customer_name,
+      customerEmail: r.customer_email,
+      customerPhone: r.customer_phone
+    }));
+
+    res.json(formattedReservations);
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({ error: 'Error al obtener reservaciones' });
+  }
+});
+
+// DELETE /api/reservations/:id - Cancel reservation
+app.delete('/api/reservations/:id', authenticateToken, async (req, res) => {
+  try {
+    const reservationId = parseInt(req.params.id);
+    const { id: userId } = req.user;
+
+    // Verify ownership
+    const { data: reservation } = await supabase
+      .from('reservations')
+      .select('user_id')
+      .eq('id', reservationId)
+      .single();
+
+    if (!reservation) {
+      return res.status(404).json({ error: 'Reservación no encontrada' });
+    }
+
+    if (reservation.user_id !== userId) {
+      return res.status(403).json({ error: 'No tienes permiso' });
+    }
+
+    const { error } = await supabase
+      .from('reservations')
+      .delete()
+      .eq('id', reservationId);
+
+    if (error) throw error;
+
+    res.json({ message: 'Reservación cancelada exitosamente' });
+  } catch (error) {
+    res.status(500).json({ error: 'Error al cancelar reservación' });
+  }
+});
+
+app.listen(PORT, () => {
+  console.log(`🚀 Servidor corriendo en http://localhost:${PORT}`);
+  console.log(`📡 API disponible en http://localhost:${PORT}/api`);
+});
