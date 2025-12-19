@@ -3,16 +3,32 @@ const cors = require('cors');
 const bodyParser = require('body-parser');
 const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
+const helmet = require('helmet');
+const compression = require('compression');
+const morgan = require('morgan');
+const rateLimit = require('express-rate-limit');
 const supabase = require('./supabaseClient');
+require('dotenv').config();
 
 const app = express();
-const PORT = 3001;
-const SALT_ROUNDS = 10;
-const SECRET_KEY = 'your_super_secret_key'; // Deberías cambiar esto en producción
+const PORT = process.env.PORT || 3001;
+const SALT_ROUNDS = parseInt(process.env.SALT_ROUNDS) || 10;
+const SECRET_KEY = process.env.JWT_SECRET || 'your_super_secret_key_development_only';
 
-// Middleware
+// Middlewares de Seguridad y Producción
+app.use(helmet());
+app.use(compression());
+app.use(morgan('dev'));
 app.use(cors());
 app.use(bodyParser.json());
+
+// Rate Limiting para evitar abusos
+const limiter = rateLimit({
+  windowMs: 15 * 60 * 1000, // 15 minutos
+  max: 100, // Limitar cada IP a 100 peticiones por ventana
+  message: { error: 'Demasiadas peticiones desde esta IP, por favor intenta de nuevo más tarde.' }
+});
+app.use('/api/', limiter);
 
 // POST /api/auth/register - Register a new user
 app.post('/api/auth/register', async (req, res) => {
