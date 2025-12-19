@@ -401,7 +401,255 @@ app.delete('/api/reservations/:id', authenticateToken, async (req, res) => {
   }
 });
 
+// ==================== IloConecta Endpoints ====================
+
+// GET /api/hotels - Get all hotels
+app.get('/api/hotels', async (req, res) => {
+  try {
+    const { data: hotels, error } = await supabase
+      .from('hotels')
+      .select('*');
+
+    if (error) throw error;
+    res.json(hotels);
+  } catch (error) {
+    console.error('Error fetching hotels:', error);
+    res.status(500).json({ error: 'Error al obtener hoteles' });
+  }
+});
+
+// GET /api/hotels/:id - Get hotel by ID
+app.get('/api/hotels/:id', async (req, res) => {
+  try {
+    const { data: hotel, error } = await supabase
+      .from('hotels')
+      .select('*')
+      .eq('id', req.params.id)
+      .single();
+
+    if (error || !hotel) {
+      return res.status(404).json({ error: 'Hotel no encontrado' });
+    }
+
+    res.json(hotel);
+  } catch (error) {
+    console.error('Error fetching hotel:', error);
+    res.status(500).json({ error: 'Error al obtener hotel' });
+  }
+});
+
+// GET /api/events - Get all events
+app.get('/api/events', async (req, res) => {
+  try {
+    const { data: events, error } = await supabase
+      .from('events')
+      .select('*')
+      .order('date', { ascending: true });
+
+    if (error) throw error;
+    res.json(events);
+  } catch (error) {
+    console.error('❌ Error fetching events:', error);
+    res.status(500).json({ error: 'Error al obtener eventos', details: error.message });
+  }
+});
+
+// GET /api/events/:id - Get event by ID
+app.get('/api/events/:id', async (req, res) => {
+  try {
+    const { data: event, error } = await supabase
+      .from('events')
+      .select('*')
+      .eq('id', req.params.id)
+      .single();
+
+    if (error || !event) {
+      return res.status(404).json({ error: 'Evento no encontrado' });
+    }
+
+    res.json(event);
+  } catch (error) {
+    console.error('❌ Error fetching event:', error);
+    res.status(500).json({ error: 'Error al obtener evento', details: error.message });
+  }
+});
+
+// GET /api/routes - Get all tourist routes
+app.get('/api/routes', async (req, res) => {
+  console.log('🗺️ Petición recibida en /api/routes');
+  try {
+    const { interests } = req.query;
+    console.log('🔍 Filtro de intereses:', interests || 'Ninguno');
+
+    let query = supabase.from('routes').select('*');
+
+    if (interests) {
+      const interestArray = interests.split(',');
+      query = query.overlaps('interests', interestArray);
+    }
+
+    const { data: routes, error } = await query;
+
+    if (error) {
+      console.error('❌ Error de Supabase al obtener rutas:', error.message);
+      return res.status(500).json({ error: error.message });
+    }
+
+    console.log(`✅ ¡Éxito! Se encontraron ${routes?.length || 0} rutas`);
+    res.json(routes || []);
+  } catch (error) {
+    console.error('💥 Error crítico en el endpoint de rutas:', error);
+    res.status(500).json({ error: 'Error interno al obtener rutas' });
+  }
+});
+
+// GET /api/routes/:id - Get route by ID
+app.get('/api/routes/:id', async (req, res) => {
+  try {
+    const { data: route, error } = await supabase
+      .from('routes')
+      .select('*')
+      .eq('id', req.params.id)
+      .single();
+
+    if (error || !route) {
+      return res.status(404).json({ error: 'Ruta no encontrada' });
+    }
+
+    res.json(route);
+  } catch (error) {
+    console.error('Error fetching route:', error);
+    res.status(500).json({ error: 'Error al obtener ruta' });
+  }
+});
+
+// GET /api/attractions - Get all tourist attractions
+app.get('/api/attractions', async (req, res) => {
+  try {
+    const { category } = req.query;
+
+    let query = supabase.from('attractions').select('*');
+
+    if (category) {
+      query = query.eq('category', category);
+    }
+
+    const { data: attractions, error } = await query;
+
+    if (error) throw error;
+    res.json(attractions);
+  } catch (error) {
+    console.error('Error fetching attractions:', error);
+    res.status(500).json({ error: 'Error al obtener atractivos' });
+  }
+});
+
+// GET /api/attractions/:id - Get attraction by ID
+app.get('/api/attractions/:id', async (req, res) => {
+  try {
+    const { data: attraction, error } = await supabase
+      .from('attractions')
+      .select('*')
+      .eq('id', req.params.id)
+      .single();
+
+    if (error || !attraction) {
+      return res.status(404).json({ error: 'Atractivo no encontrado' });
+    }
+
+    res.json(attraction);
+  } catch (error) {
+    console.error('Error fetching attraction:', error);
+    res.status(500).json({ error: 'Error al obtener atractivo' });
+  }
+});
+
+// GET /api/attractions/qr/:code - Get attraction by QR code
+app.get('/api/attractions/qr/:code', async (req, res) => {
+  const { code } = req.params;
+  console.log(`🔍 Buscando atractivo con QR: "${code}"`);
+
+  try {
+    const { data: attraction, error } = await supabase
+      .from('attractions')
+      .select('*')
+      .eq('qrcode', code)
+      .single();
+
+    if (error) {
+      console.error(`❌ Error de Supabase al buscar QR "${code}":`, error.message);
+      return res.status(404).json({ error: 'Atractivo no encontrado con ese código QR' });
+    }
+
+    if (!attraction) {
+      console.warn(`⚠️ No se encontró ningún atractivo para el código: "${code}"`);
+      return res.status(404).json({ error: 'Atractivo no encontrado con ese código QR' });
+    }
+
+    console.log(`✅ ¡Éxito! Atractivo encontrado: ${attraction.name}`);
+    res.json(attraction);
+  } catch (error) {
+    console.error(`💥 Error crítico al obtener atractivo por QR "${code}":`, error);
+    res.status(500).json({ error: 'Error interno del servidor' });
+  }
+});
+
+// GET /api/guides - Get all certified guides
+app.get('/api/guides', async (req, res) => {
+  try {
+    const { data: guides, error } = await supabase
+      .from('certifiedGuides')
+      .select('*')
+      .order('rating', { ascending: false });
+
+    if (error) throw error;
+    res.json(guides);
+  } catch (error) {
+    console.error('Error fetching guides:', error);
+    res.status(500).json({ error: 'Error al obtener guías' });
+  }
+});
+
+// POST /api/users/update-interests - Update user interests
+app.post('/api/users/update-interests', authenticateToken, async (req, res) => {
+  try {
+    const { interests, isTourist } = req.body;
+    const { id: userId } = req.user;
+
+    const { error } = await supabase
+      .from('users')
+      .update({ interests, is_tourist: isTourist })
+      .eq('id', userId);
+
+    if (error) throw error;
+
+    res.json({ message: 'Intereses actualizados exitosamente' });
+  } catch (error) {
+    console.error('Error updating interests:', error);
+    res.status(500).json({ error: 'Error al actualizar intereses' });
+  }
+});
+
+// GET /api/agencies - Get travel agencies
+app.get('/api/agencies', async (req, res) => {
+  try {
+    const { data: agencies, error } = await supabase
+      .from('agencies')
+      .select('*');
+
+    if (error) throw error;
+    res.json(agencies);
+  } catch (error) {
+    console.error('Error fetching agencies:', error);
+    res.status(500).json({ error: 'Error al obtener agencias' });
+  }
+});
+
 app.listen(PORT, () => {
-  console.log(`🚀 Servidor corriendo en http://localhost:${PORT}`);
+  console.log(`🚀 Servidor de IloConecta corriendo en http://localhost:${PORT}`);
   console.log(`📡 API disponible en http://localhost:${PORT}/api`);
+  console.log(`🏨 Hoteles: http://localhost:${PORT}/api/hotels`);
+  console.log(`🎉 Eventos: http://localhost:${PORT}/api/events`);
+  console.log(`🗺️  Rutas: http://localhost:${PORT}/api/routes`);
+  console.log(`📍 Atractivos: http://localhost:${PORT}/api/attractions`);
 });

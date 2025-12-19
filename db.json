@@ -2,51 +2,321 @@
   "restaurants": [
     {
       "id": 1,
-      "name": "La Trattoria Italiana",
-      "cuisine": "Italiana",
-      "description": "Auténtica cocina italiana con pasta fresca y pizzas artesanales",
-      "address": "Calle Principal 123, Centro",
-      "phone": "+52 55 1234 5678",
+      "name": "Nayar Restaurante",
+      "cuisine": "Peruana",
+      "description": "Deliciosos platillos peruanos con vista al mar",
+      "address": "Malecón Costanero, Ilo",
+      "phone": "+51 953 654 321",
       "image": "https://images.unsplash.com/photo-1514933651103-005eec06c04b?w=600",
       "rating": 4.5,
       "openingHours": "11:00 AM - 10:00 PM",
-      "priceRange": "$$"
+      "priceRange": "$$",
+      "category": "Gastronomía",
+      "location": "Centro de Ilo"
     },
     {
       "id": 2,
-      "name": "Sushi Zen",
-      "cuisine": "Japonesa",
-      "description": "Sushi fresco y rolls especiales preparados por chef japonés",
-      "address": "Av. Reforma 456, Polanco",
-      "phone": "+52 55 2345 6789",
+      "name": "Cevichería Puerto Inglés",
+      "cuisine": "Marina",
+      "description": "Ceviche fresco y mariscos del día",
+      "address": "Puerto Inglés, Ilo",
+      "phone": "+51 953 123 456",
       "image": "https://images.unsplash.com/photo-1579584425555-c3ce17fd4351?w=600",
       "rating": 4.8,
-      "openingHours": "12:00 PM - 11:00 PM",
-      "priceRange": "$$$"
+      "openingHours": "12:00 PM - 9:00 PM",
+      "priceRange": "$$",
+      "category": "Gastronomía",
+      "location": "Puerto Inglés"
     },
     {
       "id": 3,
-      "name": "El Asador Argentino",
-      "cuisine": "Argentina",
-      "description": "Carnes premium a la parrilla y vinos argentinos seleccionados",
-      "address": "Boulevard Roma 789, Condesa",
-      "phone": "+52 55 3456 7890",
+      "name": "Restaurant El Muelle",
+      "cuisine": "Fusión",
+      "description": "Cocina fusión con ingredientes locales",
+      "address": "Av. Costanera 456, Ilo",
+      "phone": "+51 953 789 012",
       "image": "https://images.unsplash.com/photo-1544025162-d76694265947?w=600",
       "rating": 4.6,
       "openingHours": "1:00 PM - 11:00 PM",
-      "priceRange": "$$$"
+      "priceRange": "$$$",
+      "category": "Gastronomía",
+      "location": "Malecón"
     },
     {
       "id": 4,
-      "name": "Café Bohemio",
+      "name": "Café Bohemio Ilo",
       "cuisine": "Café & Brunch",
-      "description": "Brunch todo el día, café de especialidad y postres caseros",
-      "address": "Calle Insurgentes 321, Roma Norte",
-      "phone": "+52 55 4567 8901",
+      "description": "Café de especialidad y postres artesanales",
+      "address": "Plaza de Armas, Ilo",
+      "phone": "+51 953 345 678",
       "image": "https://images.unsplash.com/photo-1559339352-11d035aa65de?w=600",
       "rating": 4.3,
-      "openingHours": "8:00 AM - 6:00 PM",
-      "priceRange": "$$"
+      "openingHours": "8:00 AM - 8:00 PM",
+      "priceRange": "$",
+      "category": "Gastronomía",
+      "location": "Centro"
+    }
+  ],
+  "hotels": [
+    {
+      "id": 1,
+      "name": "Hostal Puerto Inglés",
+      "category": "Hospedaje",
+      "description": "Hospedaje cómodo cerca del puerto con vista al mar",
+      "address": "Calle Puerto 123, Ilo",
+      "phone": "+51 953 111 222",
+      "image": "https://images.unsplash.com/photo-1566073771259-6a8506099945?w=600",
+      "rating": 4.2,
+      "priceRange": "$$",
+      "amenities": ["WiFi gratis", "Desayuno incluido", "Vista al mar"],
+      "rooms": 15,
+      "checkIn": "2:00 PM",
+      "checkOut": "12:00 PM"
+    },
+    {
+      "id": 2,
+      "name": "Hotel Costa del Sur",
+      "category": "Hospedaje",
+      "description": "Hotel moderno en el centro de Ilo",
+      "address": "Av. Industrial 789, Ilo",
+      "phone": "+51 953 333 444",
+      "image": "https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?w=600",
+      "rating": 4.5,
+      "priceRange": "$$$",
+      "amenities": ["WiFi gratis", "Piscina", "Restaurante", "Estacionamiento"],
+      "rooms": 30,
+      "checkIn": "3:00 PM",
+      "checkOut": "12:00 PM"
+    },
+    {
+      "id": 3,
+      "name": "Hostal Brisas del Mar",
+      "category": "Hospedaje",
+      "description": "Acogedor hostal familiar cerca de la playa",
+      "address": "Malecón Sur 234, Ilo",
+      "phone": "+51 953 555 666",
+      "image": "https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?w=600",
+      "rating": 4.0,
+      "priceRange": "$",
+      "amenities": ["WiFi gratis", "Cocina compartida", "Terraza"],
+      "rooms": 10,
+      "checkIn": "2:00 PM",
+      "checkOut": "11:00 AM"
+    }
+  ],
+  "events": [
+    {
+      "id": 1,
+      "title": "Festival de Vendimia",
+      "date": "2025-11-15",
+      "category": "Festival",
+      "description": "Celebración tradicional de la cosecha de uvas con música, danza y degustación de vinos locales",
+      "location": "Plaza Principal de Ilo",
+      "image": "https://images.unsplash.com/photo-1533174072545-7a4b6ad7a6c3?w=600",
+      "organizer": "Municipalidad de Ilo",
+      "isFree": true
+    },
+    {
+      "id": 2,
+      "title": "Feria Gastronómica Ileña",
+      "date": "2025-12-20",
+      "category": "Gastronomía",
+      "description": "Muestra de la mejor gastronomía local con platos típicos y concursos culinarios",
+      "location": "Malecón Costanero",
+      "image": "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=600",
+      "organizer": "Cámara de Comercio de Ilo",
+      "isFree": true
+    },
+    {
+      "id": 3,
+      "title": "Concierto de Año Nuevo",
+      "date": "2026-01-01",
+      "category": "Música",
+      "description": "Gran concierto para celebrar el Año Nuevo con artistas locales y nacionales",
+      "location": "Plaza de Armas",
+      "image": "https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?w=600",
+      "organizer": "Municipalidad de Ilo",
+      "isFree": true
+    }
+  ],
+  "routes": [
+    {
+      "id": 1,
+      "name": "Ruta de Naturaleza y Aventura",
+      "duration": "1 día completo",
+      "difficulty": "Media",
+      "interests": ["natura", "aventura"],
+      "description": "Explora las playas y paisajes naturales más hermosos de Ilo",
+      "image": "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=600",
+      "stops": [
+        {
+          "name": "Playas Pozo de Lisas",
+          "duration": "2 horas",
+          "description": "Hermosas playas vírgenes ideales para relajarse",
+          "type": "Playa"
+        },
+        {
+          "name": "Puerto Inglés",
+          "duration": "1.5 horas",
+          "description": "Puerto histórico con vistas espectaculares",
+          "type": "Histórico"
+        },
+        {
+          "name": "Bosque de Piedra",
+          "duration": "2 horas",
+          "description": "Formaciones rocosas naturales únicas",
+          "type": "Natural"
+        }
+      ],
+      "totalDistance": "45 km"
+    },
+    {
+      "id": 2,
+      "name": "Ruta Histórica y Cultural",
+      "duration": "4-5 horas",
+      "difficulty": "Fácil",
+      "interests": ["cultura", "relax"],
+      "description": "Descubre la historia y cultura de Ilo",
+      "image": "https://images.unsplash.com/photo-1533093818801-90dd2b6e0a00?w=600",
+      "stops": [
+        {
+          "name": "Glorieta Juré Calve",
+          "duration": "30 minutos",
+          "description": "Monumento histórico icónico de Ilo",
+          "type": "Monumento"
+        },
+        {
+          "name": "Iglesia San Gerónimo",
+          "duration": "45 minutos",
+          "description": "Iglesia histórica del centro de Ilo",
+          "type": "Religioso"
+        },
+        {
+          "name": "Museo Municipal",
+          "duration": "1 hora",
+          "description": "Historia y tradiciones de Ilo",
+          "type": "Museo"
+        },
+        {
+          "name": "Plaza de Armas",
+          "duration": "1 hora",
+          "description": "Centro histórico y social de la ciudad",
+          "type": "Plaza"
+        }
+      ],
+      "totalDistance": "8 km"
+    },
+    {
+      "id": 3,
+      "name": "Ruta Gastronómica",
+      "duration": "6-7 horas",
+      "difficulty": "Fácil",
+      "interests": ["gastronomia", "relax"],
+      "description": "Saborea lo mejor de la cocina ileña",
+      "image": "https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=600",
+      "stops": [
+        {
+          "name": "Mercado Central",
+          "duration": "1 hora",
+          "description": "Productos frescos y comida local",
+          "type": "Mercado"
+        },
+        {
+          "name": "Nayar Restaurante",
+          "duration": "2 horas",
+          "description": "Almuerzo con especialidades peruanas",
+          "type": "Restaurante"
+        },
+        {
+          "name": "Cevichería Puerto Inglés",
+          "duration": "1.5 horas",
+          "description": "Degustación de ceviches",
+          "type": "Restaurante"
+        },
+        {
+          "name": "Café Bohemio",
+          "duration": "1 hora",
+          "description": "Postres y café artesanal",
+          "type": "Café"
+        }
+      ],
+      "totalDistance": "12 km"
+    }
+  ],
+  "attractions": [
+    {
+      "id": 1,
+      "name": "Glorieta Juré Calve",
+      "category": "Histórico",
+      "description": "Monumento histórico y símbolo emblemático de Ilo, ubicado frente al mar",
+      "location": "Malecón Costanero",
+      "image": "https://images.unsplash.com/photo-1533093818801-90dd2b6e0a00?w=600",
+      "qrCode": "QR-GJC-001",
+      "latitude": -17.6394,
+      "longitude": -71.3378,
+      "isFree": true,
+      "openingHours": "24/7"
+    },
+    {
+      "id": 2,
+      "name": "Puerto Inglés",
+      "category": "Histórico",
+      "description": "Puerto histórico construido por los ingleses, ofrece vistas panorámicas",
+      "location": "Puerto Inglés",
+      "image": "https://images.unsplash.com/photo-1578070181910-f1e514afdd08?w=600",
+      "qrCode": "QR-PI-002",
+      "latitude": -17.6528,
+      "longitude": -71.3567,
+      "isFree": true,
+      "openingHours": "6:00 AM - 6:00 PM"
+    },
+    {
+      "id": 3,
+      "name": "Playas Pozo de Lisas",
+      "category": "Natural",
+      "description": "Hermosas playas vírgenes ideales para relajarse y disfrutar de la naturaleza",
+      "location": "Sur de Ilo",
+      "image": "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=600",
+      "qrCode": "QR-PPL-003",
+      "latitude": -17.7123,
+      "longitude": -71.2890,
+      "isFree": true,
+      "openingHours": "24/7"
+    },
+    {
+      "id": 4,
+      "name": "Iglesia San Gerónimo",
+      "category": "Religioso",
+      "description": "Iglesia colonial del siglo XIX, patrimonio histórico de Ilo",
+      "location": "Plaza de Armas",
+      "image": "https://images.unsplash.com/photo-1544670145-6296e9b2d60c?w=600",
+      "qrCode": "QR-ISG-004",
+      "latitude": -17.6395,
+      "longitude": -71.3390,
+      "isFree": true,
+      "openingHours": "7:00 AM - 12:00 PM, 4:00 PM - 8:00 PM"
+    }
+  ],
+  "certifiedGuides": [
+    {
+      "id": 1,
+      "name": "Carlos Mendoza",
+      "specialties": ["Historia", "Cultura"],
+      "languages": ["Español", "Inglés"],
+      "rating": 4.8,
+      "experience": "10 años",
+      "phone": "+51 953 777 888",
+      "image": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400"
+    },
+    {
+      "id": 2,
+      "name": "María Torres",
+      "specialties": ["Naturaleza", "Aventura"],
+      "languages": ["Español", "Inglés", "Portugués"],
+      "rating": 4.9,
+      "experience": "8 años",
+      "phone": "+51 953 999 000",
+      "image": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=400"
     }
   ],
   "tables": [
@@ -159,69 +429,6 @@
       "y": 60
     }
   ],
-  "reservations": [
-    {
-      "id": 1,
-      "userId": 1,
-      "restaurantId": 1,
-      "restaurantName": "La Trattoria Italiana",
-      "tableId": 1,
-      "tableNumber": "T1",
-      "date": "2025-12-23",
-      "time": "12:12",
-      "guests": 2,
-      "customerName": "elmer",
-      "customerEmail": "mermas@mermas.com",
-      "customerPhone": "",
-      "country": "peu",
-      "specialRequests": "",
-      "createdAt": "2025-12-16T20:54:01.383Z",
-      "status": "confirmed"
-    },
-    {
-      "id": 2,
-      "userId": 1,
-      "restaurantId": 1,
-      "restaurantName": "La Trattoria Italiana",
-      "tableId": 1,
-      "tableNumber": "T1",
-      "date": "2025-12-23",
-      "time": "12:11",
-      "guests": 2,
-      "customerName": "elmer",
-      "customerEmail": "mermas@mermas.com",
-      "customerPhone": "",
-      "country": "",
-      "specialRequests": "",
-      "createdAt": "2025-12-16T20:54:22.579Z",
-      "status": "confirmed"
-    },
-    {
-      "id": 3,
-      "userId": 1,
-      "restaurantId": 1,
-      "restaurantName": "La Trattoria Italiana",
-      "tableId": 3,
-      "tableNumber": "T3",
-      "date": "2025-12-23",
-      "time": "12:12",
-      "guests": 2,
-      "customerName": "elmer",
-      "customerEmail": "mermas@mermas.com",
-      "customerPhone": "",
-      "country": "",
-      "specialRequests": "",
-      "createdAt": "2025-12-17T07:14:52.942Z",
-      "status": "confirmed"
-    }
-  ],
-  "users": [
-    {
-      "id": 1,
-      "name": "elmer",
-      "email": "mermas@mermas.com",
-      "password": "$2b$10$TyzS34ATBOUduQMSZZ.N5urdDHPLj6DCrKB..X10gvA2SljTW0Bbq",
-      "createdAt": "2025-12-16T19:58:40.955Z"
-    }
-  ]
+  "reservations": [],
+  "users": []
 }
